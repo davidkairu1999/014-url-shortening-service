@@ -1,0 +1,51 @@
+PROJECT 014 — ACTUAL INSTALLED SYNTHETIC HTTP DEMONSTRATION
+Loopback only. Redirects are inspected, never followed. Synthetic URLs only.
+UTC timestamps are actual observations, not benchmarks.
+
+GET /health
+HTTP 200
+{"status": "ok"}
+
+POST /links {"destination": "https://example.invalid/synthetic-guide?chapter=one"}
+HTTP 201
+{"code": "9tUKZiDA", "created_at": "2026-12-02T06:48:16.858733Z", "destination": "https://example.invalid/synthetic-guide?chapter=one"}
+
+GET /links/9tUKZiDA
+HTTP 200
+{"code": "9tUKZiDA", "created_at": "2026-12-02T06:48:16.858733Z", "destination": "https://example.invalid/synthetic-guide?chapter=one"}
+
+GET /links/9tUKZiDA/stats
+HTTP 200
+{"code": "9tUKZiDA", "redirect_count": 0}
+
+GET /r/9tUKZiDA
+HTTP 302
+{"Location": "https://example.invalid/synthetic-guide?chapter=one"}
+
+GET /r/9tUKZiDA
+HTTP 302
+{"Location": "https://example.invalid/synthetic-guide?chapter=one"}
+
+GET /links/9tUKZiDA/stats
+HTTP 200
+{"code": "9tUKZiDA", "redirect_count": 2}
+
+POST /links {"destination": "javascript:alert(1)"}
+HTTP 422
+{"error": {"code": "invalid_request", "message": "Request validation failed."}}
+
+POST /links {"destination": "https://name@example.invalid/"}
+HTTP 422
+{"error": {"code": "invalid_request", "message": "Request validation failed."}}
+
+DELETE /links/9tUKZiDA
+HTTP 204
+(empty body)
+
+GET /links/9tUKZiDA
+HTTP 404
+{"error": {"code": "not_found", "message": "Link not found."}}
+
+GET /r/9tUKZiDA
+HTTP 404
+{"error": {"code": "not_found", "message": "Link not found."}}
